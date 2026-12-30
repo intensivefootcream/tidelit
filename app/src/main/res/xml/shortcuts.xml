@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="toggle" android:icon="@drawable/icon" android:shortcutShortLabel="@string/toggle">
+        <intent android:action="studio.tidelit.TOGGLE" android:targetPackage="studio.tidelit" android:targetClass="studio.tidelit.ToggleActivity"/>
+    </shortcut>
+</shortcuts>

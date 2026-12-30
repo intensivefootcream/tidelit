@@ -1,0 +1,8 @@
+<resources>
+    <string name="toggle">Play or pause</string>
+    <style name="Theme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#103D39</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
