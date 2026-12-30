@@ -24,10 +24,11 @@ class ScreenTest {
     @Test @Config(qualifiers="w960dp-h650dp-land-mdpi")
     fun window() = render("window",960,650,2,1)
     private fun render(name:String,w:Int,h:Int,themeChoice:Int,scene:Int) {
+        val studio=org.robolectric.RuntimeEnvironment.getApplication() as Studio
+        studio.themeChoice=themeChoice
+        studio.select(presets[scene])
         val ctl=Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity=ctl.get()
-        activity.app.themeChoice=themeChoice
-        activity.app.select(presets[scene])
         val root=activity.window.decorView
         fun capture(suffix:String) {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(500))
@@ -36,13 +37,13 @@ class ScreenTest {
             val bmp=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888)
             root.draw(Canvas(bmp))
             val dest=File("build/screens/$name$suffix.png")
-            dest.parentFile.mkdirs()
+            dest.parentFile!!.mkdirs()
             dest.outputStream().use {bmp.compress(Bitmap.CompressFormat.PNG,100,it)}
             check(dest.length()>10000)
         }
         capture("")
-        if(name=="phone"){activity.mixer=true;capture("-mixer")}
-        if(name=="tablet"){activity.full=true;capture("-full")}
+        if(name=="phone"){activity.mixer=true;androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications();capture("-mixer")}
+        if(name=="tablet"){activity.full=true;androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications();capture("-full")}
         ctl.pause().stop().destroy()
     }
 }
